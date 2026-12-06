@@ -1,0 +1,51 @@
+
+# Raw and processed datasets
+dataset/raw/
+dataset/processed/
+*.parquet
+*.orc
+
+# Saved model binaries
+*.pkl
+*.joblib
+*.model
+*.pt
+*.onnx
+
+# Generated Spark files
+spark-warehouse/
+metastore_db/
+derby.log
+checkpoints/
+tmp/
+temp/
+
+# Python temporary files
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# Credentials
+.env
+.env.*
+!.env.example
+credentials.json
+secrets.json
+
+# System and editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Generated Spark MLlib model artifacts
+models/demand_prediction/
+*.crc
+_SUCCESS
+
+# Generated analytics output files
+results/analytics/
+
+# Generated machine learning outputs
+results/machine_learning/

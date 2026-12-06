@@ -1,0 +1,163 @@
+<html>
+    <head>
+        <meta charset="utf-8">
+        
+            <script src="lib/bindings/utils.js"></script>
+            <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/vis-network/9.1.2/dist/dist/vis-network.min.css" integrity="sha512-WgxfT5LWjfszlPHXRmBWHkV2eceiWTOBvrKCNbdgDYTHrT2AeLCGbF4sZlZw3UMN3WtL0tGUoIAKsu8mllg/XA==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+            <script src="https://cdnjs.cloudflare.com/ajax/libs/vis-network/9.1.2/dist/vis-network.min.js" integrity="sha512-LnvoEWDFrqGHlHmDD2101OrLcbsfkrzoSpvtSQtxK3RMnRV0eOkhhBN2dXHKRrUU8p2DGRTk35n4O8nWSVe1mQ==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+            
+        
+<center>
+<h1></h1>
+</center>
+
+<!-- <link rel="stylesheet" href="../node_modules/vis/dist/vis.min.css" type="text/css" />
+<script type="text/javascript" src="../node_modules/vis/dist/vis.js"> </script>-->
+        <link
+          href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0-beta3/dist/css/bootstrap.min.css"
+          rel="stylesheet"
+          integrity="sha384-eOJMYsd53ii+scO/bJGFsiCZc+5NDVN2yr8+0RDqr0Ql0h+rP48ckxlpbzKgwra6"
+          crossorigin="anonymous"
+        />
+        <script
+          src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0-beta3/dist/js/bootstrap.bundle.min.js"
+          integrity="sha384-JEW9xMcG8R+pH31jmWH6WWP0WintQrMb4s7ZOdauHnUtxwoG2vI5DkLtS3qm9Ekf"
+          crossorigin="anonymous"
+        ></script>
+
+
+        <center>
+          <h1></h1>
+        </center>
+        <style type="text/css">
+
+             #mynetwork {
+                 width: 100%;
+                 height: 850px;
+                 background-color: #111827;
+                 border: 1px solid lightgray;
+                 position: relative;
+                 float: left;
+             }
+
+             
+
+             
+
+             
+        </style>
+    </head>
+
+
+    <body>
+        <div class="card" style="width: 100%">
+            
+            
+            <div id="mynetwork" class="card-body"></div>
+        </div>
+
+        
+        
+
+        <script type="text/javascript">
+
+              // initialize global variables.
+              var edges;
+              var nodes;
+              var allNodes;
+              var allEdges;
+              var nodeColors;
+              var originalNodes;
+              var network;
+              var container;
+              var options, data;
+              var filter = {
+                  item : '',
+                  property : '',
+                  value : []
+              };
+
+              
+
+              
+
+              // This method is responsible for drawing the graph, returns the drawn network
+              function drawGraph() {
+                  var container = document.getElementById('mynetwork');
+
+                  
+
+                  // parsing and collecting nodes and edges from the python
+                  nodes = new vis.DataSet([{"color": "#F59E0B", "font": {"color": "white"}, "id": 132, "label": "JFK Airport", "shape": "dot", "size": 30.0492, "title": "Zone: JFK Airport\u003cbr\u003eBorough: Queens\u003cbr\u003eTotal outgoing trips: 150,492"}, {"color": "#F59E0B", "font": {"color": "white"}, "id": 138, "label": "LaGuardia Airport", "shape": "dot", "size": 24.8756, "title": "Zone: LaGuardia Airport\u003cbr\u003eBorough: Queens\u003cbr\u003eTotal outgoing trips: 98,756"}, {"color": "#38BDF8", "font": {"color": "white"}, "id": 140, "label": "Lenox Hill East", "shape": "dot", "size": 22.6293, "title": "Zone: Lenox Hill East\u003cbr\u003eBorough: Manhattan\u003cbr\u003eTotal outgoing trips: 76,293"}, {"color": "#38BDF8", "font": {"color": "white"}, "id": 141, "label": "Lenox Hill West", "shape": "dot", "size": 23.3437, "title": "Zone: Lenox Hill West\u003cbr\u003eBorough: Manhattan\u003cbr\u003eTotal outgoing trips: 83,437"}, {"color": "#38BDF8", "font": {"color": "white"}, "id": 142, "label": "Lincoln Square East", "shape": "dot", "size": 25.916, "title": "Zone: Lincoln Square East\u003cbr\u003eBorough: Manhattan\u003cbr\u003eTotal outgoing trips: 109,160"}, {"color": "#38BDF8", "font": {"color": "white"}, "id": 161, "label": "Midtown Center", "shape": "dot", "size": 29.267400000000002, "title": "Zone: Midtown Center\u003cbr\u003eBorough: Manhattan\u003cbr\u003eTotal outgoing trips: 142,674"}, {"color": "#38BDF8", "font": {"color": "white"}, "id": 162, "label": "Midtown East", "shape": "dot", "size": 25.921, "title": "Zone: Midtown East\u003cbr\u003eBorough: Manhattan\u003cbr\u003eTotal outgoing trips: 109,210"}, {"color": "#38BDF8", "font": {"color": "white"}, "id": 163, "label": "Midtown North", "shape": "dot", "size": 23.966, "title": "Zone: Midtown North\u003cbr\u003eBorough: Manhattan\u003cbr\u003eTotal outgoing trips: 89,660"}, {"color": "#38BDF8", "font": {"color": "white"}, "id": 170, "label": "Murray Hill", "shape": "dot", "size": 24.7553, "title": "Zone: Murray Hill\u003cbr\u003eBorough: Manhattan\u003cbr\u003eTotal outgoing trips: 97,553"}, {"color": "#38BDF8", "font": {"color": "white"}, "id": 186, "label": "Penn Station/Madison Sq West", "shape": "dot", "size": 26.759, "title": "Zone: Penn Station/Madison Sq West\u003cbr\u003eBorough: Manhattan\u003cbr\u003eTotal outgoing trips: 117,590"}, {"color": "#38BDF8", "font": {"color": "white"}, "id": 230, "label": "Times Sq/Theatre District", "shape": "dot", "size": 25.2712, "title": "Zone: Times Sq/Theatre District\u003cbr\u003eBorough: Manhattan\u003cbr\u003eTotal outgoing trips: 102,712"}, {"color": "#38BDF8", "font": {"color": "white"}, "id": 234, "label": "Union Sq", "shape": "dot", "size": 25.127299999999998, "title": "Zone: Union Sq\u003cbr\u003eBorough: Manhattan\u003cbr\u003eTotal outgoing trips: 101,273"}, {"color": "#38BDF8", "font": {"color": "white"}, "id": 236, "label": "Upper East Side North", "shape": "dot", "size": 30.16, "title": "Zone: Upper East Side North\u003cbr\u003eBorough: Manhattan\u003cbr\u003eTotal outgoing trips: 151,600"}, {"color": "#38BDF8", "font": {"color": "white"}, "id": 237, "label": "Upper East Side South", "shape": "dot", "size": 31.9298, "title": "Zone: Upper East Side South\u003cbr\u003eBorough: Manhattan\u003cbr\u003eTotal outgoing trips: 169,298"}, {"color": "#38BDF8", "font": {"color": "white"}, "id": 238, "label": "Upper West Side North", "shape": "dot", "size": 22.2638, "title": "Zone: Upper West Side North\u003cbr\u003eBorough: Manhattan\u003cbr\u003eTotal outgoing trips: 72,638"}, {"color": "#38BDF8", "font": {"color": "white"}, "id": 239, "label": "Upper West Side South", "shape": "dot", "size": 24.7399, "title": "Zone: Upper West Side South\u003cbr\u003eBorough: Manhattan\u003cbr\u003eTotal outgoing trips: 97,399"}, {"color": "#38BDF8", "font": {"color": "white"}, "id": 262, "label": "Yorkville East", "shape": "dot", "size": 20.666, "title": "Zone: Yorkville East\u003cbr\u003eBorough: Manhattan\u003cbr\u003eTotal outgoing trips: 56,660"}, {"color": "#38BDF8", "font": {"color": "white"}, "id": 263, "label": "Yorkville West", "shape": "dot", "size": 22.2075, "title": "Zone: Yorkville West\u003cbr\u003eBorough: Manhattan\u003cbr\u003eTotal outgoing trips: 72,075"}, {"color": "#9CA3AF", "font": {"color": "white"}, "id": 265, "label": "Outside of NYC", "shape": "dot", "size": 15.1788, "title": "Zone: Outside of NYC\u003cbr\u003eBorough: N/A\u003cbr\u003eTotal outgoing trips: 1,788"}]);
+                  edges = new vis.DataSet([{"arrows": "to", "from": 132, "title": "Trips: 6,863\u003cbr\u003eAverage distance: 17.78 miles\u003cbr\u003eAverage duration: 65.98 minutes\u003cbr\u003eAverage trip amount: $95.57", "to": 230, "width": 4.2876666666666665}, {"arrows": "to", "from": 132, "title": "Trips: 6,461\u003cbr\u003eAverage distance: 1.58 miles\u003cbr\u003eAverage duration: 8.94 minutes\u003cbr\u003eAverage trip amount: $50.84", "to": 132, "width": 4.153666666666666}, {"arrows": "to", "from": 132, "title": "Trips: 6,086\u003cbr\u003eAverage distance: 21.77 miles\u003cbr\u003eAverage duration: 46.07 minutes\u003cbr\u003eAverage trip amount: $128.68", "to": 265, "width": 4.028666666666666}, {"arrows": "to", "from": 138, "title": "Trips: 6,296\u003cbr\u003eAverage distance: 10.27 miles\u003cbr\u003eAverage duration: 45.31 minutes\u003cbr\u003eAverage trip amount: $82.79", "to": 230, "width": 4.0986666666666665}, {"arrows": "to", "from": 140, "title": "Trips: 5,898\u003cbr\u003eAverage distance: 1.26 miles\u003cbr\u003eAverage duration: 10.44 minutes\u003cbr\u003eAverage trip amount: $18.18", "to": 236, "width": 3.966}, {"arrows": "to", "from": 141, "title": "Trips: 7,519\u003cbr\u003eAverage distance: 1.05 miles\u003cbr\u003eAverage duration: 8.27 minutes\u003cbr\u003eAverage trip amount: $16.23", "to": 236, "width": 4.506333333333334}, {"arrows": "to", "from": 141, "title": "Trips: 6,289\u003cbr\u003eAverage distance: 0.69 miles\u003cbr\u003eAverage duration: 7.64 minutes\u003cbr\u003eAverage trip amount: $15.20", "to": 237, "width": 4.096333333333334}, {"arrows": "to", "from": 142, "title": "Trips: 7,786\u003cbr\u003eAverage distance: 0.96 miles\u003cbr\u003eAverage duration: 6.39 minutes\u003cbr\u003eAverage trip amount: $15.35", "to": 239, "width": 4.5953333333333335}, {"arrows": "to", "from": 142, "title": "Trips: 6,910\u003cbr\u003eAverage distance: 1.30 miles\u003cbr\u003eAverage duration: 11.34 minutes\u003cbr\u003eAverage trip amount: $19.42", "to": 237, "width": 4.303333333333333}, {"arrows": "to", "from": 142, "title": "Trips: 6,276\u003cbr\u003eAverage distance: 2.02 miles\u003cbr\u003eAverage duration: 13.65 minutes\u003cbr\u003eAverage trip amount: $22.78", "to": 236, "width": 4.0920000000000005}, {"arrows": "to", "from": 142, "title": "Trips: 6,229\u003cbr\u003eAverage distance: 1.45 miles\u003cbr\u003eAverage duration: 8.67 minutes\u003cbr\u003eAverage trip amount: $17.79", "to": 238, "width": 4.076333333333333}, {"arrows": "to", "from": 161, "title": "Trips: 9,477\u003cbr\u003eAverage distance: 1.04 miles\u003cbr\u003eAverage duration: 11.31 minutes\u003cbr\u003eAverage trip amount: $19.70", "to": 237, "width": 5.159}, {"arrows": "to", "from": 161, "title": "Trips: 7,476\u003cbr\u003eAverage distance: 1.87 miles\u003cbr\u003eAverage duration: 15.29 minutes\u003cbr\u003eAverage trip amount: $24.75", "to": 236, "width": 4.492}, {"arrows": "to", "from": 161, "title": "Trips: 5,792\u003cbr\u003eAverage distance: 1.38 miles\u003cbr\u003eAverage duration: 13.01 minutes\u003cbr\u003eAverage trip amount: $22.18", "to": 234, "width": 3.9306666666666668}, {"arrows": "to", "from": 161, "title": "Trips: 5,539\u003cbr\u003eAverage distance: 0.49 miles\u003cbr\u003eAverage duration: 6.80 minutes\u003cbr\u003eAverage trip amount: $19.34", "to": 161, "width": 3.8463333333333334}, {"arrows": "to", "from": 162, "title": "Trips: 6,626\u003cbr\u003eAverage distance: 0.96 miles\u003cbr\u003eAverage duration: 9.80 minutes\u003cbr\u003eAverage trip amount: $18.34", "to": 237, "width": 4.208666666666667}, {"arrows": "to", "from": 162, "title": "Trips: 5,575\u003cbr\u003eAverage distance: 1.73 miles\u003cbr\u003eAverage duration: 13.79 minutes\u003cbr\u003eAverage trip amount: $22.94", "to": 236, "width": 3.8583333333333334}, {"arrows": "to", "from": 163, "title": "Trips: 5,306\u003cbr\u003eAverage distance: 0.95 miles\u003cbr\u003eAverage duration: 10.05 minutes\u003cbr\u003eAverage trip amount: $18.56", "to": 237, "width": 3.7686666666666664}, {"arrows": "to", "from": 186, "title": "Trips: 6,597\u003cbr\u003eAverage distance: 0.99 miles\u003cbr\u003eAverage duration: 14.46 minutes\u003cbr\u003eAverage trip amount: $21.71", "to": 230, "width": 4.199}, {"arrows": "to", "from": 186, "title": "Trips: 5,653\u003cbr\u003eAverage distance: 1.20 miles\u003cbr\u003eAverage duration: 16.66 minutes\u003cbr\u003eAverage trip amount: $23.50", "to": 161, "width": 3.884333333333333}, {"arrows": "to", "from": 234, "title": "Trips: 5,214\u003cbr\u003eAverage distance: 0.96 miles\u003cbr\u003eAverage duration: 11.64 minutes\u003cbr\u003eAverage trip amount: $20.24", "to": 170, "width": 3.738}, {"arrows": "to", "from": 236, "title": "Trips: 21,292\u003cbr\u003eAverage distance: 0.99 miles\u003cbr\u003eAverage duration: 10.00 minutes\u003cbr\u003eAverage trip amount: $17.61", "to": 237, "width": 9.097333333333333}, {"arrows": "to", "from": 236, "title": "Trips: 15,375\u003cbr\u003eAverage distance: 0.58 miles\u003cbr\u003eAverage duration: 4.87 minutes\u003cbr\u003eAverage trip amount: $13.83", "to": 236, "width": 7.125}, {"arrows": "to", "from": 236, "title": "Trips: 7,202\u003cbr\u003eAverage distance: 1.83 miles\u003cbr\u003eAverage duration: 17.71 minutes\u003cbr\u003eAverage trip amount: $25.54", "to": 161, "width": 4.400666666666666}, {"arrows": "to", "from": 236, "title": "Trips: 7,085\u003cbr\u003eAverage distance: 1.08 miles\u003cbr\u003eAverage duration: 10.17 minutes\u003cbr\u003eAverage trip amount: $17.66", "to": 141, "width": 4.361666666666666}, {"arrows": "to", "from": 236, "title": "Trips: 6,932\u003cbr\u003eAverage distance: 1.41 miles\u003cbr\u003eAverage duration: 9.76 minutes\u003cbr\u003eAverage trip amount: $18.40", "to": 239, "width": 4.310666666666666}, {"arrows": "to", "from": 236, "title": "Trips: 6,447\u003cbr\u003eAverage distance: 1.38 miles\u003cbr\u003eAverage duration: 10.10 minutes\u003cbr\u003eAverage trip amount: $18.34", "to": 238, "width": 4.149}, {"arrows": "to", "from": 236, "title": "Trips: 5,972\u003cbr\u003eAverage distance: 1.88 miles\u003cbr\u003eAverage duration: 13.53 minutes\u003cbr\u003eAverage trip amount: $22.15", "to": 142, "width": 3.990666666666667}, {"arrows": "to", "from": 236, "title": "Trips: 5,755\u003cbr\u003eAverage distance: 0.86 miles\u003cbr\u003eAverage duration: 7.71 minutes\u003cbr\u003eAverage trip amount: $15.61", "to": 262, "width": 3.918333333333333}, {"arrows": "to", "from": 236, "title": "Trips: 5,659\u003cbr\u003eAverage distance: 1.72 miles\u003cbr\u003eAverage duration: 16.31 minutes\u003cbr\u003eAverage trip amount: $24.32", "to": 162, "width": 3.8863333333333334}, {"arrows": "to", "from": 236, "title": "Trips: 5,324\u003cbr\u003eAverage distance: 0.73 miles\u003cbr\u003eAverage duration: 6.42 minutes\u003cbr\u003eAverage trip amount: $14.06", "to": 263, "width": 3.7746666666666666}, {"arrows": "to", "from": 237, "title": "Trips: 25,190\u003cbr\u003eAverage distance: 1.01 miles\u003cbr\u003eAverage duration: 7.80 minutes\u003cbr\u003eAverage trip amount: $16.16", "to": 236, "width": 10.396666666666667}, {"arrows": "to", "from": 237, "title": "Trips: 16,589\u003cbr\u003eAverage distance: 0.59 miles\u003cbr\u003eAverage duration: 6.23 minutes\u003cbr\u003eAverage trip amount: $14.85", "to": 237, "width": 7.5296666666666665}, {"arrows": "to", "from": 237, "title": "Trips: 9,350\u003cbr\u003eAverage distance: 1.01 miles\u003cbr\u003eAverage duration: 11.54 minutes\u003cbr\u003eAverage trip amount: $19.59", "to": 161, "width": 5.116666666666667}, {"arrows": "to", "from": 237, "title": "Trips: 7,911\u003cbr\u003eAverage distance: 0.93 miles\u003cbr\u003eAverage duration: 10.74 minutes\u003cbr\u003eAverage trip amount: $18.60", "to": 162, "width": 4.6370000000000005}, {"arrows": "to", "from": 237, "title": "Trips: 6,897\u003cbr\u003eAverage distance: 0.72 miles\u003cbr\u003eAverage duration: 7.11 minutes\u003cbr\u003eAverage trip amount: $15.13", "to": 141, "width": 4.2989999999999995}, {"arrows": "to", "from": 237, "title": "Trips: 6,746\u003cbr\u003eAverage distance: 1.23 miles\u003cbr\u003eAverage duration: 11.27 minutes\u003cbr\u003eAverage trip amount: $19.17", "to": 142, "width": 4.248666666666667}, {"arrows": "to", "from": 237, "title": "Trips: 6,301\u003cbr\u003eAverage distance: 1.15 miles\u003cbr\u003eAverage duration: 8.54 minutes\u003cbr\u003eAverage trip amount: $16.86", "to": 263, "width": 4.100333333333333}, {"arrows": "to", "from": 237, "title": "Trips: 5,734\u003cbr\u003eAverage distance: 0.87 miles\u003cbr\u003eAverage duration: 8.96 minutes\u003cbr\u003eAverage trip amount: $16.37", "to": 140, "width": 3.9113333333333333}, {"arrows": "to", "from": 237, "title": "Trips: 5,264\u003cbr\u003eAverage distance: 1.72 miles\u003cbr\u003eAverage duration: 12.89 minutes\u003cbr\u003eAverage trip amount: $21.58", "to": 239, "width": 3.7546666666666666}, {"arrows": "to", "from": 238, "title": "Trips: 6,789\u003cbr\u003eAverage distance: 0.79 miles\u003cbr\u003eAverage duration: 5.79 minutes\u003cbr\u003eAverage trip amount: $13.93", "to": 239, "width": 4.263}, {"arrows": "to", "from": 238, "title": "Trips: 5,281\u003cbr\u003eAverage distance: 1.32 miles\u003cbr\u003eAverage duration: 8.59 minutes\u003cbr\u003eAverage trip amount: $17.43", "to": 142, "width": 3.7603333333333335}, {"arrows": "to", "from": 238, "title": "Trips: 5,210\u003cbr\u003eAverage distance: 1.33 miles\u003cbr\u003eAverage duration: 10.42 minutes\u003cbr\u003eAverage trip amount: $18.20", "to": 236, "width": 3.7366666666666664}, {"arrows": "to", "from": 239, "title": "Trips: 7,898\u003cbr\u003eAverage distance: 0.85 miles\u003cbr\u003eAverage duration: 6.39 minutes\u003cbr\u003eAverage trip amount: $14.81", "to": 142, "width": 4.632666666666667}, {"arrows": "to", "from": 239, "title": "Trips: 7,823\u003cbr\u003eAverage distance: 0.83 miles\u003cbr\u003eAverage duration: 5.71 minutes\u003cbr\u003eAverage trip amount: $14.13", "to": 238, "width": 4.607666666666667}, {"arrows": "to", "from": 239, "title": "Trips: 6,324\u003cbr\u003eAverage distance: 1.46 miles\u003cbr\u003eAverage duration: 11.25 minutes\u003cbr\u003eAverage trip amount: $19.22", "to": 236, "width": 4.1080000000000005}, {"arrows": "to", "from": 239, "title": "Trips: 5,437\u003cbr\u003eAverage distance: 0.61 miles\u003cbr\u003eAverage duration: 4.96 minutes\u003cbr\u003eAverage trip amount: $14.89", "to": 239, "width": 3.812333333333333}, {"arrows": "to", "from": 262, "title": "Trips: 5,973\u003cbr\u003eAverage distance: 0.86 miles\u003cbr\u003eAverage duration: 7.63 minutes\u003cbr\u003eAverage trip amount: $15.27", "to": 236, "width": 3.991}, {"arrows": "to", "from": 263, "title": "Trips: 5,943\u003cbr\u003eAverage distance: 0.67 miles\u003cbr\u003eAverage duration: 5.64 minutes\u003cbr\u003eAverage trip amount: $13.64", "to": 236, "width": 3.981}, {"arrows": "to", "from": 263, "title": "Trips: 5,396\u003cbr\u003eAverage distance: 0.91 miles\u003cbr\u003eAverage duration: 6.45 minutes\u003cbr\u003eAverage trip amount: $14.65", "to": 141, "width": 3.7986666666666666}]);
+
+                  nodeColors = {};
+                  allNodes = nodes.get({ returnType: "Object" });
+                  for (nodeId in allNodes) {
+                    nodeColors[nodeId] = allNodes[nodeId].color;
+                  }
+                  allEdges = edges.get({ returnType: "Object" });
+                  // adding nodes and edges to the graph
+                  data = {nodes: nodes, edges: edges};
+
+                  var options = {
+    "configure": {
+        "enabled": false
+    },
+    "edges": {
+        "color": {
+            "inherit": true
+        },
+        "smooth": {
+            "enabled": true,
+            "type": "dynamic"
+        }
+    },
+    "interaction": {
+        "dragNodes": true,
+        "hideEdgesOnDrag": false,
+        "hideNodesOnDrag": false
+    },
+    "physics": {
+        "barnesHut": {
+            "avoidOverlap": 0,
+            "centralGravity": 0.3,
+            "damping": 0.09,
+            "gravitationalConstant": -30000,
+            "springConstant": 0.02,
+            "springLength": 220
+        },
+        "enabled": true,
+        "stabilization": {
+            "enabled": true,
+            "fit": true,
+            "iterations": 1000,
+            "onlyDynamicEdges": false,
+            "updateInterval": 50
+        }
+    }
+};
+
+                  
+
+
+                  
+
+                  network = new vis.Network(container, data, options);
+
+                  
+
+                  
+
+                  
+
+
+                  
+
+                  return network;
+
+              }
+              drawGraph();
+        </script>
+    </body>
+</html>
